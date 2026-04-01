@@ -16,4 +16,9 @@ class Rental {
 	public Movie getMovie() {
 		return movie;
 	}
+
+	public double getCharge() {
+		int daysRented = getDaysRented();
+		return movie.getChargeFor(daysRented);
+	}
 }
