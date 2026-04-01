@@ -89,14 +89,26 @@ public class CustomerTest {
 
     @Test
     public void testMovieSetPriceCode() {
-        Movie movie = new Movie(TITLE, 0);
+        Movie movie = getMovie(0);
         movie.setPriceCode(2);
         assertThat(movie.getPriceCode()).isEqualTo(2);
     }
 
-    private static Rental createRentalFor(int daysRented, int priceCode) {
-        Movie movie = new Movie(TITLE, priceCode);
-        Rental rental = new Rental(movie, daysRented);
-        return rental;
+    private Rental createRentalFor(int daysRented, int priceCode) {
+        Movie movie = getMovie(priceCode);
+        return new Rental(movie, daysRented);
+    }
+
+    private Movie getMovie(int priceCode) {
+        switch(priceCode) {
+            case Movie.REGULAR:
+                return new RegularMovie(TITLE);
+            case Movie.NEW_RELEASE:
+                return new NewReleaseMovie(TITLE);
+            case Movie.CHILDRENS:
+                return new ChildrenMovie(TITLE);
+            default:
+                return null;
+        }
     }
 }
